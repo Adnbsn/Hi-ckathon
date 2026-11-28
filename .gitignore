@@ -1,1 +1,6 @@
 *.csv
+.toml
+uv.lock
+.venv
+.python
+src/
