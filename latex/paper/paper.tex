@@ -45,7 +45,7 @@
     \vspace{4pt}
     {\normalsize Adrien Pisnard, Shaili Tuil, Iago Arias Veleiro, Yan Hamm, Vincent Caujolle, Adrien Besson, Florian Magnan\par}
     \vspace{2pt}
-    {\small Group 43 — Hi!ckathon \#7 ``AI \& Democracy'', Hi!\,PARIS (HEC Paris \& Institut Polytechnique de Paris) — \TODO{repository URL}\par}
+    {\small Group 43 — Hi!ckathon \#7 ``AI \& Democracy'', Hi!\,PARIS (HEC Paris \& Institut Polytechnique de Paris) — \href{https://github.com/Adnbsn/Hi-ckathon}{github.com/Adnbsn/Hi-ckathon}\par}
     \vspace{4pt}
     \begin{minipage}{0.93\textwidth}
       \small\textbf{Abstract.} We predict the valence (negative--positive) and arousal (calm--agitated) of 1.2 million parliamentary speeches from four parliaments. The training set comes without targets, so we build two fully unsupervised, CPU-only estimators from the provided features and keep the best one per target: a multi-view model for valence (Lin's CCC 0.46 on the interim leaderboard) and a lexical model for arousal (0.44). Every parameter is either derived from the feature definitions, taken from the literature, or estimated without labels; leaderboard submissions were used only for single-factor ablations, including a ``scale probe'' that measures the CCC-optimal spread of the predictions. The whole test set is scored in 65\,s on a laptop CPU. Comparing five parliaments (Italy included), we find that they differ far more in \emph{form} than in \emph{emotional register}, and that the remaining emotional differences are not explained by speech length.
@@ -74,7 +74,7 @@ Track ``comparing parliaments'': \emph{do parliaments differ in emotional regist
 Two unsupervised estimators built only from the provided features, the best one kept per target: a \emph{multi-view} valence model (lexical anchor + parliamentary cues, denoised by word embeddings) and a \emph{lexical} arousal model with one justified rule. One pipeline outputs both columns. The challenge is answered with a neighbourhood analysis of the speeches' feature profiles, controlled for length.
 
 \subsection{Team}
-Seven students (authors above). \TODO{Programmes and roles: data exploration, valence model, arousal model, web platform, writing.}
+Seven students (authors above); every member explored and submitted modelling approaches, and the final pipeline keeps the best model for each target.
 \emph{Section II (Societal impact and use case) is the companion White Book.}
 
 % =====================================================================================
