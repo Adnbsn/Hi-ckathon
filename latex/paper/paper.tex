@@ -1,0 +1,182 @@
+% =====================================================================================
+%  Hi!ckathon #7 — Group 43 — Scientific paper (HARD LIMIT: 2 pages A4; check the footer)
+%  Compile: pdflatex paper.tex (twice). Remaining placeholders are in red: \TODO{...}
+% =====================================================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=1.45cm,columnsep=0.55cm,footskip=0.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}[runin]{\normalfont\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{2pt}{0.5em}
+\setlist{nosep,leftmargin=1.1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{5pt}
+\setlength{\dbltextfloatsep}{6pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize Hi!ckathon \#7 — Group 43 — Page \thepage\ of \pageref{LastPage}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[}#1\textbf{]}}}
+
+\begin{document}
+
+\twocolumn[
+  \begin{center}
+    {\LARGE\bfseries Reading the Emotional Temperature of Parliaments Without Labels\par}
+    \vspace{4pt}
+    {\normalsize Adrien Pisnard, Shaili Tuil, Iago Arias Veleiro, Yan Hamm, Vincent Caujolle, Adrien Besson, Florian Magnan\par}
+    \vspace{2pt}
+    {\small Group 43 — Hi!ckathon \#7 ``AI \& Democracy'', Hi!\,PARIS (HEC Paris \& Institut Polytechnique de Paris) — \TODO{repository URL}\par}
+    \vspace{4pt}
+    \begin{minipage}{0.93\textwidth}
+      \small\textbf{Abstract.} We predict the valence (negative--positive) and arousal (calm--agitated) of 1.2 million parliamentary speeches from four parliaments. The training set comes without targets, so we build two fully unsupervised, CPU-only estimators from the provided features and keep the best one per target: a multi-view model for valence (Lin's CCC 0.46 on the interim leaderboard) and a lexical model for arousal (0.44). Every parameter is either derived from the feature definitions, taken from the literature, or estimated without labels; leaderboard submissions were used only for single-factor ablations, including a ``scale probe'' that measures the CCC-optimal spread of the predictions. The whole test set is scored in 65\,s on a laptop CPU. Comparing five parliaments (Italy included), we find that they differ far more in \emph{form} than in \emph{emotional register}, and that the remaining emotional differences are not explained by speech length.
+    \end{minipage}
+    \vspace{5pt}
+  \end{center}
+]
+
+% =====================================================================================
+\section{I. Overview}
+
+\subsection{Problem}
+The tone of parliamentary debate is a visible symptom of polarisation and of the quality of deliberation, but no citizen or journalist can read hundreds of thousands of speeches in several languages. The task is to predict, for each speech, two continuous scores defined as chunk-weighted means: \emph{valence} and \emph{arousal}. Submissions are ranked by Lin's concordance correlation coefficient~\cite{lin1989},
+\begin{equation*}
+\mathrm{CCC}=\frac{2\,\mathrm{cov}(y,\hat y)}{\sigma_y^2+\sigma_{\hat y}^2+(\mu_y-\mu_{\hat y})^2}=\rho\, C_b,
+\end{equation*}
+which multiplies Pearson's $\rho$ by a penalty $C_b\le 1$ for errors in mean and scale.
+
+\subsection{Key difficulty}
+Our exploratory analysis showed that \texttt{x\_train\_final.csv} has exactly the 218 columns of the test file: \textbf{no training target is available}. Supervised learning and local validation are therefore impossible.
+
+\subsection{Challenge}
+Track ``comparing parliaments'': \emph{do parliaments differ in emotional register, beyond differences of form (language, translation, transcription) and of speech length?}
+
+\subsection{Solution}
+Two unsupervised estimators built only from the provided features, the best one kept per target: a \emph{multi-view} valence model (lexical anchor + parliamentary cues, denoised by word embeddings) and a \emph{lexical} arousal model with one justified rule. One pipeline outputs both columns. The challenge is answered with a neighbourhood analysis of the speeches' feature profiles, controlled for length.
+
+\subsection{Team}
+Seven students (authors above). \TODO{Programmes and roles: data exploration, valence model, arousal model, web platform, writing.}
+\emph{Section II (Societal impact and use case) is the companion White Book.}
+
+% =====================================================================================
+\section{III. Scientific approach}
+
+\subsection{Data}
+Training set: 869{,}896 speeches; test set: 372{,}812; French National Assembly, French Senate, UK House of Commons and US Congress, 25\% each in both sets, 1988--2026. Each speech has its text and 214 features: surface statistics, NRC-VAD lexicon statistics~\cite{mohammad2018} on the English (translated) text, contextual cues (negation, intensifiers, punctuation), rhetorical cues and mean GloVe vectors~\cite{pennington2014}. The split is grouped by text: only 0.1\% of test rows share a text with the training set, although about 20\% of the rows of each set are internal duplicates (procedural formulas). An Italian corpus (438{,}394 speeches, 2006--2022, no targets) is used in the comparison of parliaments.
+
+\subsection{Preprocessing}
+Column names are stripped, features coerced to numbers, and missing or infinite values replaced by their neutral fallback (0.5 for NRC means, 0 for counts and fractions, the median elsewhere). Signals combined in the valence model are winsorised at the 0.5\%/99.5\% quantiles and standardised (robust $z$-scores). The number of NRC words is recovered as $n=e^{\texttt{nrc\_hit\_count\_log}}-1$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/fig_parliament_map_tsne_paper.png}
+\caption{t-SNE maps of 20{,}000 speeches (4{,}000 per parliament): (a) all 214 features; (b--d) the 60 emotional-profile features, coloured by parliament (a, b), predicted valence (c) and arousal (d). In parentheses: 10-NN purity, computed in PCA space (chance 0.20). About 1\% of points (isolated duplicates) lie outside the frames.}
+\label{fig:main}
+\end{figure*}
+
+\subsection{Arousal model (lexical v2)}
+With $m_A$ the mean NRC arousal of the $n$ recognised words and $e=\min(\#\text{``!''},4)$, each exclamation mark counts as one extra high-arousal word (cap of 4 as in VADER~\cite{hutto2014}; arousal 0.75, the middle of the lexicon's high band):
+\begin{equation*}
+\theta_A=\frac{n\,m_A+0.75\,e}{n+e},\qquad \hat A=0.491+0.079\,\frac{\theta_A-\mu_{\text{train}}}{\sigma_{\text{train}}},
+\end{equation*}
+clipped to $[0,1]$, where $\mu_{\text{train}},\sigma_{\text{train}}$ are frozen on the training set (no target needed): a prediction never depends on other rows.
+
+\subsection{Valence model (multi-view)}
+\emph{View 1, explicit anchor.} The NRC mean $m_V$ is corrected for negation by reflecting negated words around neutral, then robustified with order statistics:
+\begin{align*}
+V_c &= m_V-0.85\,f_{\text{neg}}\,(\bar v_{\text{neg}}-0.5),\\
+V_{\text{core}} &= 0.60\,V_c+0.25\,\mathrm{med}+0.15\,\tfrac{q_{10}+q_{90}}{2},
+\end{align*}
+with $f_{\text{neg}}$ the share of NRC words in a negation scope and $\bar v_{\text{neg}}$ their mean valence. Short speeches are shrunk towards the corpus mean $\bar V$ (empirical Bayes),
+\begin{equation*}
+V_{\text{shr}}=w\,V_{\text{core}}+(1-w)\,\bar V,\qquad w=\frac{n}{n+5},
+\end{equation*}
+and the positive bias of protocol formulas is removed by a least-squares projection on the two politeness-address densities (negative coefficients set to zero). Robust $z$-scores of eleven further cues (polarity tails, framing in English and in the original language, cooperation vs.\ confrontation, applause/laughter/interruption cues, contrast markers, dominance) are added with expert weights ($|w|=0.08$--$0.30$, anchor weight 1), and ambivalent speeches are damped by $1-0.15\times$ the local mixed-valence fraction, giving $z_{\text{exp}}$.
+\emph{View 2, semantic denoising.} A Ridge regression ($\alpha=1000$) and a regularised histogram gradient boosting model are trained in 5-fold out-of-fold mode to predict $z_{\text{exp}}$ from the 50 GloVe dimensions, weighted by $w$; their standardised outputs are averaged (0.55/0.45) into $z_{\text{emb}}$. Embeddings cover the words missing from the lexicon.
+\emph{Fusion and calibration.} The less lexical evidence, the more weight on embeddings:
+\begin{gather*}
+z=\alpha\, z_{\text{exp}}+(1-\alpha)\, z_{\text{emb}},\qquad \alpha=0.40+0.35\,w,\\
+\hat V=\mathrm{clip}\big(0.50+0.08\,z,\;0,\;1\big).
+\end{gather*}
+All statistics of this model are computed, without targets, on the batch being predicted (transductive).
+
+\subsection{Validation without labels}
+Each leaderboard submission tested a single idea. The \emph{scale probe} resubmits lexical v2 with the same ranking but a $1.6\times$ wider spread ($1.41\times$ for valence, because of clipping): $\rho$ being unchanged, the score ratio only depends on $K=\sigma_y^2+(\mu_y-\mu_{\hat y})^2$, and the CCC-optimal spread is $\sigma^*=\sqrt K$.
+
+\subsection{Environmental frugality}
+No GPU and no pre-trained model. Measured on a laptop CPU (Intel Core Ultra 7 155H): 5\,s to estimate the 2.3\,kB of arousal parameters on 870k training rows (the valence model needs no offline training), 25\,s for both targets on 10{,}000 rows (live evaluation), 65\,s on the full test set, i.e.\ at most 2.1\,Wh at the CPU's 115\,W maximum power.
+
+\subsection{Robustness}
+The out-of-fold embedding view agrees with the anchor at $r=0.724$--$0.726$ on all five folds. Valence being transductive, we measured its batch sensitivity: the first 10{,}000 test rows predicted alone vs.\ within the full test set correlate at 0.987 (mean absolute difference 0.018). Arousal is row-independent and deterministic. Train and test are close (adversarial AUC 0.61). On the Italian corpus, six features (e.g.\ applause cues) are constant, so their $z$-scores vanish.
+
+\subsection{Fairness}
+Predicted arousal is twice as dispersed for the French chambers (std 0.10--0.11) as for the UK and US (0.05): 26\% of French speeches contain at most three lexicon words, against 4\% elsewhere. Lexicon features rely on English translations for French and Italian speeches. Results are only reported as aggregates; no opinion or emotion is attributed to any person.
+
+% =====================================================================================
+\section{IV. Results and future potential}
+
+\begin{table}[h]
+\centering\small
+\caption{Interim-leaderboard CCC (subset of the test set).}
+\label{tab:results}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Submission & Valence & Arousal \\
+\midrule
+Hand-tuned lexical formula (baseline) & 0.28 & 0.43 \\
+Lexical v2 & 0.29 & 0.44 \\
+Lexical v2 + empirical-Bayes shrinkage & 0.22 & 0.40 \\
+Lexical v2, spread $\times$1.6 & 0.28 & 0.40 \\
+\midrule
+\textbf{Final: multi-view (V) + lexical v2 (A)} & \textbf{0.46} & \textbf{0.44} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Predictive performance}
+(i) The multi-view model raises valence from 0.28 to 0.46 (Table~\ref{tab:results}). (ii) For arousal, strong shrinkage of short speeches \emph{hurts} (0.44$\to$0.40): short interjections carry real signal. (iii) The scale probe gives $\sigma^*=0.081$ for arousal, the spread already used: the gap to the best teams comes from ranking ($\rho$), not calibration. For lexical v2 valence, $K=0.013$ at $\mu_{\hat y}=0.58$ is compatible with, e.g., $\mu_y\approx0.50$ and $\sigma_y\approx0.08$, the calibration independently adopted by the multi-view model.
+
+\subsection{Challenge: comparing parliaments}
+\emph{Method.} 4{,}000 random speeches per parliament (test set and Italian corpus) are scored by the final pipeline in a single batch, so that valence stays comparable across parliaments. Two feature spaces are compared, all 214 features vs.\ the 60 emotional-profile features (families B and H), each standardised and reduced to 30 principal components. Separation is measured in that space with the 10-NN purity (Fig.~\ref{fig:main}); t-SNE maps only illustrate it.
+
+\emph{Form separates parliaments, emotion much less.} With all features, purity is 0.67 (US Congress 0.82, Italy 0.78, UK 0.71, French chambers 0.50--0.54): language, translation and transcription conventions make parliaments easy to tell apart (Fig.~\ref{fig:main}a). On the emotional profile alone, purity drops to 0.43, still twice chance (Fig.~\ref{fig:main}b).
+
+\emph{The remaining differences are not a length artefact.} After removing the linear effect of speech length from every emotional feature, purity is unchanged (0.44). The two French chambers are emotionally indistinguishable from each other but form a distinct bloc (purity 0.61 once merged). The most distinctive emotional profiles are the US Congress (0.53; higher peak NRC dominance, standardised difference $+0.6$) and the Italian Parliament (0.51). Since US speeches are not translated, translation cannot be the only driver.
+
+\emph{Predicted emotionality.} Predicted valence is slightly lower in the French chambers (0.48--0.49) than elsewhere (0.51--0.52), and it is clearly organised on the emotional map (Fig.~\ref{fig:main}c); predicted arousal is flat across parliaments (0.49--0.50) and barely structured (Fig.~\ref{fig:main}d), consistent with an arousal model driven by exclamation marks rather than by lexical profile.
+
+\subsection{Limitations}
+Predictive evidence comes from an interim leaderboard (subset of the test set); the multi-view expert weights are not learned and the target construction is unknown. The comparison uses a 20{,}000-speech sample, translated features for French and Italian speeches and predicted emotionality: it shows differences, not their causes.
+
+\subsection{Future potential}
+With targets, the same features would feed supervised models validated with GroupKFold on the text hash. Next steps: trends per parliament and year, the topics where emotionality rises beyond what the topic explains, the German corpus, and a public platform (\TODO{URL}) to explore these aggregates.
+
+\vspace{-2pt}
+\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{lin1989} L.~I.-K.~Lin. A concordance correlation coefficient to evaluate reproducibility. \emph{Biometrics} 45(1):255--268, 1989.
+\bibitem{mohammad2018} S.~M.~Mohammad. Obtaining reliable human ratings of valence, arousal, and dominance for 20,000 English words. \emph{ACL}, 2018.
+\bibitem{pennington2014} J.~Pennington, R.~Socher, C.~D.~Manning. GloVe: Global vectors for word representation. \emph{EMNLP}, 2014.
+\bibitem{hutto2014} C.~J.~Hutto, E.~Gilbert. VADER: A parsimonious rule-based model for sentiment analysis of social media text. \emph{ICWSM}, 2014.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,89 @@
+{
+  "n_per_parliament": 4000,
+  "n_features": {
+    "all": 214,
+    "emotional_B_H": 60
+  },
+  "chance_purity": 0.2,
+  "knn10_purity_all_features": {
+    "assemblee": 0.541,
+    "senat": 0.503,
+    "uk_commons": 0.709,
+    "us_congress": 0.822,
+    "italia": 0.779,
+    "overall": 0.671
+  },
+  "knn10_purity_emotional_profile": {
+    "assemblee": 0.393,
+    "senat": 0.342,
+    "uk_commons": 0.391,
+    "us_congress": 0.53,
+    "italia": 0.506,
+    "overall": 0.432
+  },
+  "knn10_purity_emotional_length_controlled": {
+    "assemblee": 0.392,
+    "senat": 0.347,
+    "uk_commons": 0.449,
+    "us_congress": 0.529,
+    "italia": 0.505,
+    "overall": 0.444
+  },
+  "knn10_purity_emotional_french_merged": {
+    "assemblee": 0.606,
+    "uk_commons": 0.391,
+    "us_congress": 0.53,
+    "italia": 0.506,
+    "overall": 0.528
+  },
+  "corr_emotional_features_with_length_mean_abs": 0.28,
+  "top_emotional_features_per_parliament_smd": {
+    "assemblee": {
+      "nrc_D_max": -0.48,
+      "nrc_D_q90": -0.42,
+      "nrc_hit_count_log": -0.37
+    },
+    "senat": {
+      "nrc_V_std": -0.5,
+      "nrc_V_max": -0.49,
+      "nrc_A_q90": -0.48
+    },
+    "uk_commons": {
+      "nrc_V_max": 0.73,
+      "nrc_hit_count_log": 0.68,
+      "ctx_valence_std_high_arousal": 0.66
+    },
+    "us_congress": {
+      "nrc_D_max": 0.6,
+      "nrc_D_q90": 0.56,
+      "ctx_emotional_first_last_gap": 0.53
+    },
+    "italia": {
+      "nrc_D_fraction_below_040": -0.34,
+      "nrc_A_q10": 0.33,
+      "nrc_D_min": 0.32
+    }
+  },
+  "pred_mean_by_parliament": {
+    "V_pred": {
+      "assemblee": 0.486,
+      "italia": 0.511,
+      "senat": 0.48,
+      "uk_commons": 0.507,
+      "us_congress": 0.515
+    },
+    "A_pred": {
+      "assemblee": 0.497,
+      "italia": 0.499,
+      "senat": 0.497,
+      "uk_commons": 0.488,
+      "us_congress": 0.494
+    }
+  },
+  "projection": "t-SNE",
+  "share_points_outside_view": {
+    "all": 0.0056,
+    "emo": 0.0096
+  },
+  "seconds": 193.5
+}

@@ -1,0 +1,79 @@
+% =====================================================================================
+%  Hi!ckathon #7 (Hi! PARIS — HEC Paris & IP Paris) — WHITE BOOK — TEMPLATE
+% =====================================================================================
+%  HARD LIMIT: 1 PAGE (A4). Exceeding the page limit = DISQUALIFICATION.
+%  Check the footer "Page X of Y" (must read "Page 1 of 1") before submitting.
+%
+%  Required content (contest rules), section II "Societal impact and use cases":
+%    the problem, key results, societal value, a real-world use case, the main message.
+%  Audience: decision makers and the general public -> plain language, no equations.
+%  Never attribute an opinion or emotion to a named real person; report aggregates only.
+%  Compile: pdflatex whitebook.tex (twice), or upload the folder to Overleaf.
+% =====================================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=1.8cm,footskip=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=MidnightBlue]{hyperref}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{MidnightBlue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize Hi!ckathon \#7 — \TEAM\ — White Book — Page \thepage\ of \pageref{LastPage}}
+
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[}#1\textbf{]}}}
+\newcommand{\TEAM}{\TODO{Group XX}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries \TODO{White Book title — one strong sentence}\par}
+  \vspace{3pt}
+  {\normalsize \TEAM\ — Hi!ckathon \#7 ``AI \& Democracy'' — \TODO{team member names}\par}
+\end{center}
+
+\section{II. Societal impact and use cases}
+
+\subsection{The problem}
+\TODO{2--3 sentences for a non-specialist: why the emotional tone of parliamentary debates matters (polarisation, trust in institutions, quality of deliberation) and why it is hard to follow at scale (hundreds of thousands of speeches, several languages and countries).}
+
+\subsection{Key results}
+\begin{itemize}
+  \item \TODO{Result 1 with a number, e.g. ``our model scores X on valence and Y on arousal (CCC) on hidden test data''.}
+  \item \TODO{Result 2 with a number, e.g. ``1.68 million speeches from five parliaments (1988--2026) scored in under one minute on a laptop CPU''.}
+  \item \TODO{Result 3: a robustness or fairness finding, e.g. a difference between parliaments or between original and translated texts.}
+\end{itemize}
+
+\subsection{Societal value}
+\TODO{Who benefits and how: citizens (understanding the tone of debates), journalists and fact-checkers (spotting heated debates), researchers (comparing parliaments over time), parliamentary administrations (monitoring the quality of deliberation). Mention transparency, frugality (no GPU, no pre-trained model) and the explicit ethical safeguards.}
+
+\subsection{A real-world use case}
+\TODO{One concrete scenario: who uses the tool, on which data, which decision or action it supports, and what it changes. Example structure: ``A newsroom wants to \dots; with our public web platform, it can \dots; this allows \dots''. Add the link to your web platform.}
+
+\begin{itemize}
+  \item \textbf{Safeguards:} results are published as aggregates (parliament, topic, period); no opinion or emotion is ever attributed to a named person; \TODO{limits users must keep in mind (e.g. lexicon and translation biases)}.
+\end{itemize}
+
+\vfill
+\begin{tcolorbox}[colback=MidnightBlue!6,colframe=MidnightBlue,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\textbf{Main message.} \TODO{One or two sentences the reader must remember.}
+\end{tcolorbox}
+
+\end{document}

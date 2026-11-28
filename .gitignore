@@ -1,1 +1,14 @@
+# Data must never be committed (contest rules)
 *.csv
+*.xlsx
+*.parquet
+glove*.txt
+# Environment / caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.zip

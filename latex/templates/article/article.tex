@@ -1,0 +1,180 @@
+% =====================================================================================
+%  Hi!ckathon #7 (Hi! PARIS — HEC Paris & IP Paris) — SCIENTIFIC PAPER — TEMPLATE
+% =====================================================================================
+%  HARD LIMIT: 2 PAGES (A4) INCLUDING FIGURES AND REFERENCES.
+%  Exceeding the page limit = DISQUALIFICATION. Check the footer "Page X of Y" before submitting.
+%
+%  Required structure (contest rules):
+%    I.   Overview              — problem, solution, team presentation
+%    III. Scientific approach   — preprocessing, model, ENVIRONMENTAL FRUGALITY, ROBUSTNESS, FAIRNESS
+%    IV.  Results & perspectives — numerical evidence, AT LEAST ONE VISUALISATION, limitations
+%    (Section II "Societal impact & use cases" is the separate 1-page White Book.)
+%
+%  How to fill: replace every red \TODO{...}. Lines marked "% VERIFIED" contain facts measured on the
+%  provided data during our EDA; keep them if they are still true for your pipeline, otherwise delete.
+%  Rules to respect in the text: never attribute an opinion/emotion to a named real person; no
+%  pre-trained model imported; no AutoML; every decision must be justified.
+%  Compile: pdflatex article.tex (twice, for "Page X of Y"), or upload the folder to Overleaf.
+% =====================================================================================
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}            % Times-like fonts: compact and readable
+\usepackage[a4paper,margin=1.5cm,columnsep=0.55cm,footskip=0.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+
+% ---- compact layout ----------------------------------------------------------------
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}[runin]{\normalfont\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{3pt}{0.6em}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{6pt}
+\setlength{\floatsep}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize Hi!ckathon \#7 — \TEAM\ — Page \thepage\ of \pageref{LastPage}}
+
+% ---- placeholders --------------------------------------------------------------------
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[}#1\textbf{]}}}
+% Insert a figure if the file exists, otherwise draw a framed placeholder (the template always compiles)
+\newcommand{\figureorbox}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=\linewidth]{#1}}%
+  {\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\TODO{Figure: put \texttt{#1}}}}}}
+
+\newcommand{\TEAM}{\TODO{Group XX}}
+
+% =====================================================================================
+\begin{document}
+
+\twocolumn[
+  \begin{center}
+    {\LARGE\bfseries \TODO{Paper title — e.g. ``Measuring the emotional temperature of parliaments''}\par}
+    \vspace{4pt}
+    {\normalsize \TODO{First LAST}, \TODO{First LAST}, \TODO{First LAST}, \TODO{First LAST}, \TODO{First LAST}, \TODO{First LAST}\par}
+    \vspace{2pt}
+    {\small \TEAM\ — Hi!ckathon \#7 ``AI \& Democracy'', Hi!\,PARIS (HEC Paris \& Institut Polytechnique de Paris) — \TODO{repository URL}\par}
+    \vspace{4pt}
+    \begin{minipage}{0.92\textwidth}
+      \small\textbf{Abstract.} \TODO{3--4 sentences: task (predict valence and arousal of parliamentary speeches), key idea of the model, main result (validation and leaderboard CCC), what makes it frugal / robust / fair.}
+    \end{minipage}
+    \vspace{6pt}
+  \end{center}
+]
+
+% =====================================================================================
+\section{I. Overview}
+
+\subsection{Problem}
+\TODO{Why measuring the emotional tone of parliamentary debates matters for democracy (2--3 sentences).}
+The task is to predict, for each speech, two continuous scores: \emph{valence} (negative $\leftrightarrow$ positive tone) and \emph{arousal} (calm $\leftrightarrow$ agitated tone), defined as chunk-weighted means over the speech.
+
+\subsection{Solution}
+\TODO{One paragraph: what your model is, in plain words, and why it is the right choice under the contest constraints (no pre-trained model, CPU, live inference on 10,000 rows).}
+
+\subsection{Team}
+\TODO{Names, programmes and who did what (data, model, evaluation, web platform, writing), 2--3 lines.}
+
+% =====================================================================================
+\section{III. Scientific approach}
+
+\subsection{Data}
+% VERIFIED (EDA, 28/11): numbers below were measured on the provided files.
+Training set: 869{,}896 speeches; test set: 372{,}812; four parliaments (French National Assembly, French Senate, UK House of Commons, US Congress), 25\% each, 1988--2026. Each speech comes with its original text and 214 provided features (surface statistics, NRC-VAD lexicon~\cite{mohammad2018}, contextual VAD cues, rhetorical cues, mean GloVe vectors~\cite{pennington2014}); the TF-IDF families described in the dictionary are absent. The train/test split is grouped by text: only 0.1\% of test rows share a text with the training set, although about 20\% of rows are internal duplicates (procedural formulas). An Italian corpus (438{,}394 speeches, no targets) is used for transfer. \TODO{Add / remove facts according to your pipeline (e.g. availability of training targets).}
+
+\subsection{Preprocessing}
+\TODO{Column selection, cleaning (missing / infinite values), normalisation, text features you built yourselves (e.g. TF-IDF fitted on the training set only), handling of duplicates. Everything fitted on the training set and frozen for inference.}
+
+\subsection{Model}
+\TODO{Architecture and equations; hyper-parameters and how they were chosen (grid search, cross-validation); one model per target or multi-output; why each design choice is justified.}
+
+\subsection{Validation protocol}
+The leaderboard metric is Lin's concordance correlation coefficient~\cite{lin1989}:
+\begin{equation*}
+\mathrm{CCC} = \frac{2\,\mathrm{cov}(y,\hat y)}{\sigma_y^2 + \sigma_{\hat y}^2 + (\mu_y - \mu_{\hat y})^2},
+\end{equation*}
+which, unlike Pearson's $r$, also penalises errors in mean and scale. \TODO{Your local validation scheme (e.g. GroupKFold on the text hash, since identical texts never cross the train/test split), number of folds, and how you avoided overfitting the interim leaderboard.}
+
+\subsection{Environmental frugality}
+\TODO{Hardware (CPU/GPU), training time, inference time on 10{,}000 rows, model size, energy estimate (e.g. time $\times$ power), and design choices that reduce cost. Fill Table~\ref{tab:frugal}.}
+
+\begin{table}[h]
+\centering\small
+\caption{Computational cost.}
+\label{tab:frugal}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Hardware & \TODO{CPU model / GPU: none} \\
+Training time & \TODO{xx s} \\
+Inference, 10{,}000 rows & \TODO{xx s} \\
+Model size on disk & \TODO{xx MB} \\
+Estimated energy (training) & \TODO{xx Wh} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness}
+\TODO{Stability across folds and seeds; leave-one-parliament-out results (train on three parliaments, test on the fourth); behaviour on short vs long speeches; transfer to the Italian Parliament.}
+
+\subsection{Fairness}
+\TODO{Error and prediction distribution per parliament and language (original vs translated text: lexicon features are computed on English text); per speech length; results are reported only as aggregates and never attributed to a named person.}
+
+% =====================================================================================
+\section{IV. Results and perspectives}
+
+\begin{table}[h]
+\centering\small
+\caption{CCC on local validation and on the interim leaderboard.}
+\label{tab:results}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Local valid.} & \multicolumn{2}{c}{Interim LB} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Val. & Ar. & Val. & Ar. \\
+\midrule
+\TODO{Baseline} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} \\
+\TODO{Step 2} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} \\
+\textbf{\TODO{Final}} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} & \TODO{.xx} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\TODO{Comment the numbers: what each component brings (ablation), comparison with the baseline, per-parliament differences.}
+
+\begin{figure}[h]
+\centering
+\figureorbox{figures/fig1.png}{3.2cm}
+\caption{\TODO{Mandatory visualisation, e.g. ablation scores, or mean predicted valence/arousal per year and parliament (aggregates only).}}
+\label{fig:main}
+\end{figure}
+
+\subsection{Limitations}
+\TODO{Honest limits: how the targets were produced is unknown; translation and lexicon biases; interim leaderboard computed on a subset only; anything your validation cannot guarantee.}
+
+\subsection{Perspectives}
+\TODO{Next steps: e.g. thematic analysis (topics where emotionality rises beyond what the topic explains), cross-parliament comparison, explainability, link with interruptions.}
+
+% =====================================================================================
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{mohammad2018} S.~M.~Mohammad. Obtaining reliable human ratings of valence, arousal, and dominance for 20,000 English words. \emph{ACL}, 2018.
+\bibitem{pennington2014} J.~Pennington, R.~Socher, C.~D.~Manning. GloVe: Global vectors for word representation. \emph{EMNLP}, 2014.
+\bibitem{lin1989} L.~I.-K.~Lin. A concordance correlation coefficient to evaluate reproducibility. \emph{Biometrics} 45(1):255--268, 1989.
+% Add your own references here (keep the list short).
+\end{thebibliography}
+
+\end{document}

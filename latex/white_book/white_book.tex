@@ -1,0 +1,74 @@
+% =====================================================================================
+%  Hi!ckathon #7 — Group 43 — White Book (HARD LIMIT: 1 page A4; footer must read "Page 1 of 1")
+%  Compile: pdflatex white_book.tex (twice). Remaining placeholders are in red: \TODO{...}
+% =====================================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,margin=1.7cm,footskip=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=MidnightBlue]{hyperref}
+
+\titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{MidnightBlue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\setlist{nosep,leftmargin=1.3em,topsep=1pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\footnotesize Hi!ckathon \#7 — Group 43 — White Book — Page \thepage\ of \pageref{LastPage}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[}#1\textbf{]}}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Taking the Emotional Temperature of Democracy\par}
+  \vspace{3pt}
+  {\normalsize Group 43 — Hi!ckathon \#7 ``AI \& Democracy''\par}
+  {\small Adrien Pisnard, Shaili Tuil, Iago Arias Veleiro, Yan Hamm, Vincent Caujolle, Adrien Besson, Florian Magnan\par}
+\end{center}
+
+\section{II. Societal impact \& use case}
+
+\subsection{Problem \& challenge}
+How heated is a parliament, on which topics, and is it getting worse? The tone of debate is a visible symptom of polarisation, of trust between representatives, and of the quality of deliberation. Yet it is almost impossible to follow at scale: our data alone contains more than 1.2 million speeches from four chambers (French National Assembly, French Senate, UK House of Commons, US Congress) over almost 40 years, in two languages, plus 438{,}000 speeches from the Italian Parliament. Nobody can read them all, and anecdotes (``the most heated session ever'') easily replace evidence. \textbf{Our challenge: do parliaments really differ in emotional register, once differences of language, form and speech length are set aside?}
+
+\subsection{Key findings}
+\begin{itemize}
+  \item \textbf{Parliaments differ far more in form than in emotion.} Using all 214 measures of a speech, its 10 closest speeches come from its own parliament 67\% of the time (20\% would mean no difference); using emotional measures only, 43\%.
+  \item \textbf{These emotional differences are not a length effect}: they remain unchanged (44\%) once speech length is accounted for. The French Assembly and Senate are emotionally indistinguishable from each other; the US Congress and the Italian Parliament have the most distinctive emotional profiles.
+  \item \textbf{Tone}: predicted valence is slightly lower in the French chambers (0.48--0.49) than in the UK, US and Italy (0.51--0.52); predicted arousal is similar everywhere (0.49--0.50).
+  \item \textbf{A reliable, frugal measure}: built without any labelled example, our two scores reach a concordance (CCC) of \textbf{0.46 (valence) and 0.44 (arousal)} on hidden data, and score the 372{,}812 test speeches in about one minute on a laptop, with no graphics card and no large pre-trained AI model.
+  \item \textbf{Honest about bias}: French debates contain many very short interjections (26\% of speeches with at most three emotion words, vs.\ 4\% in the UK and US), and French and Italian texts are analysed through English translations.
+\end{itemize}
+
+\subsection{Societal value}
+\begin{itemize}
+  \item \textbf{Citizens} get a simple, comparable measure of how calm or heated their representatives' debates are, across years and countries.
+  \item \textbf{Journalists and fact-checkers} can spot unusually tense debates or topics and check claims about a ``brutalisation'' of political life against data.
+  \item \textbf{Researchers and parliamentary administrations} can compare chambers, periods or topics, and monitor the quality of deliberation over time.
+  \item \textbf{Transparency by design}: the method is cheap to run, reproducible, readable, and open source (LGPL v3).
+\end{itemize}
+
+\subsection{Real-world use case}
+A regional newspaper prepares a feature on a controversial pension reform. On our public web platform (\TODO{URL}), the journalist selects the parliament, the period of the debate and compares it with previous reforms: average valence and arousal per month and per chamber show whether this debate was really more heated than earlier ones, and how the tone evolved from the first reading to the final vote. The article then rests on measured trends rather than on impressions of a few viral clips.
+
+\textbf{Safeguards.} Results are only published as aggregates (parliament, period, topic). The tool never attributes an opinion or an emotion to a named person. It measures \emph{tone}, not truth or legitimacy, and its known biases (translation, very short interjections) are documented alongside the results.
+
+\vfill
+\begin{tcolorbox}[colback=MidnightBlue!6,colframe=MidnightBlue,boxrule=0.8pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt]
+\textbf{Key takeaway.} Parliaments are told apart far more by \emph{how} they speak than by \emph{how emotional} they sound: before calling one chamber ``more heated'' than another, compare like with like. Measured this way, at scale, frugally and as aggregates only, the emotional temperature of democracy becomes evidence rather than anecdote.
+\end{tcolorbox}
+
+\end{document}

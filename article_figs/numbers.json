@@ -1,0 +1,49 @@
+{
+  "scale_probe": {
+    "V": {
+      "K": 0.012984554644008214,
+      "sigma_opt": 0.11394979001300623,
+      "ccc_at_opt": 0.2906448328159341
+    },
+    "A": {
+      "K": 0.006640539898477159,
+      "sigma_opt": 0.08148950790425206,
+      "ccc_at_opt": 0.44002650242212477
+    }
+  },
+  "per_parliament_test": {
+    "assemblee": {
+      "V_mean": 0.5666,
+      "V_std": 0.1319,
+      "A_mean": 0.4931,
+      "A_std": 0.1066
+    },
+    "senat": {
+      "V_mean": 0.5654,
+      "V_std": 0.1297,
+      "A_mean": 0.4947,
+      "A_std": 0.098
+    },
+    "uk_commons": {
+      "V_mean": 0.5872,
+      "V_std": 0.0688,
+      "A_mean": 0.4891,
+      "A_std": 0.0478
+    },
+    "us_congress": {
+      "V_mean": 0.601,
+      "V_std": 0.075,
+      "A_mean": 0.4928,
+      "A_std": 0.052
+    }
+  },
+  "italia": {
+    "V_mean": 0.5889,
+    "V_std": 0.0859,
+    "A_mean": 0.4982,
+    "A_std": 0.0696
+  },
+  "share_texts_le3_nrc_hits_test": 0.1508,
+  "n_speeches_scored_total": 1681102,
+  "seconds_to_score_all_with_io": 21.4
+}
