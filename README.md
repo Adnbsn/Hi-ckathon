@@ -3,7 +3,9 @@
 > The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
 >
 > License: GNU LGPL v3 (`LICENSE` file).
-> Public Hi!ckathon #7 repository: **TODO — insert the URL of the official public Hi!ckathon #7 GitHub repository** (required if the code is hosted on a personal GitHub).
+> Official Hi! PARIS Hi!ckathon repository: https://github.com/hi-paris/Hickathon
+> (Hi!ckathon 2026 course resources: https://github.com/hi-paris/Pre-Hickathon_2026_course_resources).
+> Web platform: https://adnbsn.github.io/Hi-ckathon/
 
 Prediction of the **valence** (negative ↔ positive) and **arousal** (calm ↔ agitated) of parliamentary speeches
 (French National Assembly, French Senate, UK House of Commons, US Congress; applied to the Italian Parliament).
