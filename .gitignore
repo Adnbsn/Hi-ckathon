@@ -1,6 +1,7 @@
 *.csv
-.toml
+pyproject.toml
 uv.lock
 .venv
 .python
 src/
+.json
