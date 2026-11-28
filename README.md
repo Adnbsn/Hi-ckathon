@@ -29,6 +29,7 @@ Measured time (laptop CPU, no GPU): **25 s for 10,000 rows**, 65 s for the whole
 | `parliament_map.py` | Innovation track "comparing parliaments": t-SNE / UMAP maps (`--method tsne\|umap`, UMAP needs `umap-learn`) + k-NN purity numbers |
 | `submissions/SUBMISSION_LOG.md` | Submission log and conclusions (ablations) |
 | `latex/paper/`, `latex/white_book/` | Scientific paper (2 p.) and White Book (1 p.): LaTeX sources and PDFs |
+| `docs/` | Web platform (GitHub Pages: https://adnbsn.github.io/Hi-ckathon/), rebuilt with `python docs/build_site.py` |
 
 ## Method (summary)
 
